@@ -1,0 +1,25 @@
+-- Display all customers
+SELECT * FROM CUSTOMER;
+
+-- Display all accounts
+SELECT * FROM ACCOUNT;
+
+-- Customer with account details
+SELECT C.CUSTOMER_NAME,
+       A.ACCOUNT_NUMBER,
+       A.BALANCE
+FROM CUSTOMER C
+JOIN ACCOUNT A
+ON C.CUSTOMER_ID = A.CUSTOMER_ID;
+
+-- Total balance in bank
+SELECT SUM(BALANCE) AS TOTAL_BALANCE
+FROM ACCOUNT;
+
+-- Customers having balance greater than 50000
+SELECT CUSTOMER_NAME,
+       BALANCE
+FROM CUSTOMER C
+JOIN ACCOUNT A
+ON C.CUSTOMER_ID = A.CUSTOMER_ID
+WHERE A.BALANCE > 50000;
